@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Foody</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d') no-repeat center center/cover;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #ff6600;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .cart-item input {
+            width: 50px;
+            text-align: center;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+        }
+        .checkout-btn, .view-cart-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #ff6600;
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .checkout-btn:hover, .view-cart-btn:hover {
+            background: #e65c00;
+        }
+        .cart-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <div class="total">Total: ₹<span id="total-price">0.00</span></div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+
+    
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function updateCart() {
+            const cartContainer = document.getElementById('cart-items');
+            const totalPriceElement = document.getElementById('total-price');
+            cartContainer.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartContainer.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name} - ₹${item.price}</span>
+                        <input type="number" value="${item.quantity}" min="1" onchange="changeQuantity(${index}, this.value)">
+                        <span>₹${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+            totalPriceElement.innerText = total.toFixed(2);
+        }
+
+        function changeQuantity(index, quantity) {
+            cart[index].quantity = parseInt(quantity);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+        }
+
+        updateCart();
+    </script>
+</body>
+</html>

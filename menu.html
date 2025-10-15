@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foody - Order Your Favorite Food</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: #f8f9fa;
+            color: black;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: orange;
+        }
+        .navbar .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 40px;
+        }
+        .food-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .food-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .food-card h3 {
+            margin: 10px 0;
+        }
+        .food-card p {
+            font-size: 18px;
+            font-weight: bold;
+            color: orange;
+        }
+        .order-btn {
+            background: orange;
+            border: none;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .order-btn:hover {
+            background: darkorange;
+        }
+        .view-cart {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: orange;
+            color: white;
+            padding: 15px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .view-cart:hover {
+            background: darkorange;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Foody</div>
+    </nav>
+
+    <div class="food-container">
+        <div class="food-card">
+            <img src="https://content.jdmagicbox.com/comp/alappuzha/x1/0477px477.x477.180614084755.v4x1/catalogue/pizza-palace-vattayalvardu-alappuzha-fast-food-1aIRFRXuPd.jpg" alt="Pizza">
+            <h3>Delicious Pizza</h3>
+            <p>₹100.99</p>
+            <button class="order-btn" onclick="addToCart('Delicious Pizza', 100.99)">Add to Cart</button>
+        </div>
+        <div class="food-card">
+            <img src="https://imgstaticcontent.lbb.in/lbbnew/wp-content/uploads/2017/11/02075905/Chillis-i.jpg" alt="Burger">
+            <h3>Cheese Burger</h3>
+            <p>₹80.99</p>
+            <button class="order-btn" onclick="addToCart('Cheese Burger', 80.99)">Add to Cart</button>
+        </div>
+        <div class="food-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX-_PzrCRZPnEo-1hB4BMofk6LAvJN0hSGCQ&s" alt="Pasta">
+            <h3>Italian Pasta</h3>
+            <p>₹50.99</p>
+            <button class="order-btn" onclick="addToCart('Italian Pasta', 50.99)">Add to Cart</button>
+        </div>
+    </div>
+
+    <a href="cart.html" class="view-cart">View Cart</a>
+
+    <script>
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(name + " added to cart!");
+        }
+    </script>
+
+</body>
+</html>
